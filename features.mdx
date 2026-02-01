@@ -1,0 +1,120 @@
+---
+title: Core Features of E S
+description: Explore the essential tools in E S that enable seamless documentation management, collaboration, and organization for your projects.
+---
+
+## Overview
+
+E S provides powerful features for managing your project documentation. You can create, organize, collaborate on, and search through docs efficiently. These tools help teams maintain up-to-date knowledge bases without complexity.
+
+<Columns cols={3}>
+  <Card title="Create & Edit" icon="edit-3" href="#document-creation">
+    Build rich documents with markdown and components.
+  </Card>
+  <Card title="Organize" icon="folder" href="#organization">
+    Structure content with folders and pages.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#collaboration">
+    Share securely with permissions and history.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Start new documents quickly and edit with familiar tools.
+
+<Steps>
+  <Step title="Create a Document" icon="plus">
+    Navigate to your workspace and select `New Document`. Choose a template or start blank.
+  </Step>
+  <Step title="Edit Content" icon="edit">
+    Use the markdown editor for text, headings, and lists. Add JSX components like `<Callout>` for emphasis.
+  </Step>
+  <Step title="Preview & Publish" icon="eye">
+    Preview changes in real-time, then publish to make live.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use `**bold**` for emphasis and `` `inline code` `` for technical terms.
+</Callout>
+
+## Folder and Page Organization
+
+Keep docs structured with intuitive hierarchy.
+
+| Feature | Description | Use Case |
+|---------|-------------|----------|
+| Folders | Create nested folders for projects | Separate docs by team or module |
+| Pages | Add pages within folders | Document APIs, guides, or FAQs |
+| Drag & Drop | Reorder pages easily | Maintain logical flow |
+
+<CodeGroup tabs="Markdown,JSON">
+  ```markdown
+  ## API Reference
+
+  - `/users` - User endpoints
+  - `/projects` - Project management
+  ```
+  ```json
+  {
+    "docs": {
+      "folder": "api",
+      "pages": ["/users.mdx", "/projects.mdx"]
+    }
+  }
+  ```
+</CodeGroup>
+
+## Collaboration and Permissions
+
+Invite team members and control access.
+
+<Tabs>
+  <Tab title="Viewer" icon="eye">
+    Read-only access for reviewers.
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Full edit rights with change tracking.
+  </Tab>
+  <Tab title="Admin" icon="shield">
+    Manage permissions and settings.
+  </Tab>
+</Tabs>
+
+Set permissions via the sharing menu: select users or groups and assign roles.
+
+## Version History and Revisions
+
+Track changes automatically.
+
+<Expandable title="View Revision History" default-open="true">
+  Click the history icon on any page. Compare versions side-by-side.
+
+  ```javascript
+  // Example: Revert to previous version
+  const doc = await fetchDocRevisions('project-guide');
+  doc.revertTo('v1.2.0');
+  ```
+</Expandable>
+
+<Callout kind="info">
+  E S saves every edit. Restore any version in seconds.
+</Callout>
+
+## Search and Filtering Tools
+
+Find content instantly across your workspace.
+
+- **Global Search**: Type keywords to scan all docs.
+- **Filters**: By folder, tag, or author.
+- **Advanced**: Use `tag:api` or `author:team-lead`.
+
+```mermaid
+graph LR
+    A[Enter Query] --> B[Index Scan]
+    B --> C[Filter Results]
+    C --> D[Highlight Matches]
+```
+
+These features ensure you stay productive. Explore [Quickstart](/quickstart) for hands-on setup.

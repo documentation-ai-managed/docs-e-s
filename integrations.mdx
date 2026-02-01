@@ -1,0 +1,145 @@
+---
+title: Integrations with E S
+description: Learn how to connect E S with third-party services to streamline your documentation workflow and enhance productivity.
+---
+
+## Overview
+
+E S supports seamless integrations with popular third-party services, enabling you to automate workflows, sync content, and extend functionality. Use built-in connectors for quick setup or the REST API for custom solutions. Webhooks provide real-time notifications, while export/import options ensure data portability.
+
+<Callout kind="tip">
+Review your integration needs first. Start with pre-built options for speed, then customize via API for advanced use cases.
+</Callout>
+
+## Popular Integrations
+
+Connect E S to essential tools using native integrations. Each provides one-click setup from your dashboard.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://dashboard.example.com/integrations/github">
+    Sync documentation repositories automatically. Push changes trigger builds and deployments.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://dashboard.example.com/integrations/slack">
+    Receive update notifications in channels. Share docs links directly from Slack.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://dashboard.example.com/integrations/zapier">
+    Build no-code automations with 5000+ apps. Trigger E S actions from any event.
+  </Card>
+</Columns>
+
+## Custom API Integrations
+
+For bespoke connections, use the E S REST API at `https://api.example.com/v1`. Authenticate with `YOUR_API_KEY`.
+
+<CodeGroup tabs="JavaScript,Python,cURL">
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/docs', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer YOUR_API_KEY`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ title: 'New Doc', content: 'Hello World' })
+  });
+  const data = await response.json();
+  console.log(data);
+  ````
+  ````python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+  }
+  data = {'title': 'New Doc', 'content': 'Hello World'}
+  response = requests.post('https://api.example.com/v1/docs', json=data, headers=headers)
+  print(response.json())
+  ````
+  ````bash
+  curl -X POST https://api.example.com/v1/docs \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{"title":"New Doc","content":"Hello World"}'
+  ````
+</CodeGroup>
+
+<ParamField path="title" param-type="string" required="true">
+Document title.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+Bearer token for authentication.
+</ParamField>
+
+## Webhook Setup
+
+Set up webhooks to receive events like doc updates or publishes.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to `https://dashboard.example.com/settings/webhooks` and click "New Webhook".
+  </Step>
+  <Step title="Configure URL" icon="link">
+    Enter your endpoint: `https://your-webhook-url.com/es-events`.
+  </Step>
+  <Step title="Select Events" icon="settings">
+    Choose events like `doc.updated` or `doc.published`.
+  </Step>
+  <Step title="Test & Save" icon="check-circle">
+    Send a test payload and save.
+  </Step>
+</Steps>
+
+Example payload:
+
+```json
+{
+  "event": "doc.updated",
+  "doc_id": "doc_123",
+  "timestamp": "2024-01-15T10:30:00Z"
+}
+```
+
+## Export and Import Formats
+
+Export docs for backups or migration. Import from external sources.
+
+<Tabs>
+  <Tab title="Markdown Export" icon="file-text">
+    Download as `.md` files preserving formatting.
+    
+    ````bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+      https://api.example.com/v1/export/markdown?doc_id=doc_123 \
+      -o docs.md
+    ````
+  </Tab>
+  <Tab title="JSON Import" icon="database">
+    Bulk import structured data.
+    
+    ````bash
+    curl -X POST -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Content-Type: application/json" \
+      https://api.example.com/v1/import/json \
+      -d @import.json
+    ````
+  </Tab>
+</Tabs>
+
+## Embedding External Content
+
+Embed iframes or scripts from services like YouTube or Figma.
+
+<Expandable title="Advanced Embedding Options" default-open="false">
+  Use the embed block in your editor:
+  
+  ```html
+  <iframe src="https://www.youtube.com/embed/VIDEO_ID" width="560" height="315"></iframe>
+  ```
+  
+  Supported: YouTube, Vimeo, Figma, Google Maps.
+</Expandable>
+
+<Callout kind="success">
+Integrations unlock E S's full potential. Explore [API Reference](/api-reference) for more endpoints.
+</Callout>
